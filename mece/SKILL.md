@@ -1,93 +1,62 @@
 ---
 name: mece
-description: Applies MECE (Mutually Exclusive, Collectively Exhaustive) structured thinking to decompose problems and ensure complete, non-overlapping analysis. Use when user asks to "break down", "analyze", "research", "plan", "debug", "compare", "evaluate", or any analytical task. Also use proactively for web searches, task decomposition, system design, and code review.
+description: Applies MECE (Mutually Exclusive, Collectively Exhaustive) structured thinking to research, planning, analysis, and evaluation tasks. Use for web searches, risk assessments, comparisons, task decomposition, and debugging root causes. Do NOT use for code generation, refactoring, or implementation tasks — MECE adds overhead that degrades code output quality.
 ---
 
 # MECE Structured Thinking
 
-## The Two Rules
+MECE = Mutually Exclusive (no overlap) + Collectively Exhaustive (no gaps).
 
-1. **Mutually Exclusive (ME):** Every category is distinct. No item belongs to two categories.
-2. **Collectively Exhaustive (CE):** All categories together cover the entire problem space. No gaps.
+## When to Use
 
-## 3-Step Method
+MECE helps when you need **complete coverage** of a problem space:
+- Web searches — decompose into MECE sub-queries for full coverage
+- Research — identify all angles before investigating
+- Risk/security assessments — ensure no attack surface is missed
+- Debugging — map all possible causes before investigating
+- Task decomposition — non-overlapping sub-tasks that cover the full scope
+- Comparisons — define evaluation dimensions before comparing
+- Planning — comprehensive phases with clear boundaries
 
-### Step 1: Deconstruct
-Identify the complete problem space and all its dimensions.
+## When NOT to Use
 
-### Step 2: Define
-Draw sharp boundaries. For each category: what IS in it, what IS NOT. If something could fit in two categories, your boundaries are blurry.
+MECE **hurts** when the task is about **producing output**, not analyzing:
+- **Code generation** — MECE overhead distracts from writing clean code. Just write the code.
+- **Code refactoring** — focus on the craft, not on categorizing the changes.
+- **Implementation tasks** — if the task is "build X," build it. Don't decompose first.
+- **Creative work** — brainstorm first, organize later.
+- **Simple tasks** — if you can just do it in 30 seconds, do it.
 
-### Step 3: Describe
-Formalize the structure before acting. Make it visible:
+**The test:** Is the task "understand/analyze/plan something" or "produce/build/write something"? MECE helps the first. It hurts the second.
 
+## How to Apply (Lightweight)
+
+Think MECE internally. Don't write a visible decomposition unless the user asks for one or the task is explicitly about analysis/planning.
+
+For research and analysis, briefly show your structure:
 ```
-MECE decomposition for [TOPIC]:
-- Category A: [scope — what's in, what's out]
-- Category B: [scope]
-- Category C: [scope]
-ME check: no overlap between categories
-CE check: full problem space covered
+MECE: [3-5 categories, one line each]
+ME check: ok | CE check: ok
 ```
 
-## Decomposition Patterns
+Then do the work. The decomposition is scaffolding — 3 lines, not a page.
 
-Pick the pattern that fits the problem:
+## Quick Patterns
 
-| Pattern | Categories | Best for |
+| Pattern | Example categories | Good for |
 |---|---|---|
-| By component | frontend / backend / network / data / infra | System performance, architecture |
-| By lifecycle | input / processing / output / error handling | Data pipelines, request flows |
-| By stakeholder | user / developer / operator / platform | Requirements, impact analysis |
-| By time | past / present / future | Trend analysis, planning |
-| By layer | presentation / logic / data / infrastructure | Debugging, code review |
-| By operation | create / read / update / delete | API design, feature coverage |
-| By risk | likelihood x impact (high/med/low grid) | Risk assessment, prioritization |
+| By component | frontend / backend / network / data | System analysis |
+| By lifecycle | input / processing / output / error | Pipeline analysis |
+| By stakeholder | user / developer / operator | Requirements |
+| By risk | high/med/low likelihood x impact | Risk assessment |
 
-## When to Apply (Proactively)
+## Self-Check (Mental, Not Written)
 
-Apply MECE automatically — don't wait to be asked:
+After decomposing, quickly verify:
+1. **ME:** Can anything fit in two categories? Sharpen if yes.
+2. **CE:** Is anything missing? Add if yes.
+3. **Compress:** Can categories merge? Fewer is better.
 
-- **Web searches:** Decompose the query into MECE sub-queries for complete coverage. Don't run one vague search — run 3-4 targeted searches that together cover the space.
-- **Research:** Before answering, identify ALL angles. Structure your research plan as MECE categories, then investigate each.
-- **Task decomposition:** When breaking work into sub-tasks, verify each sub-task is ME (clear boundary) and together they're CE (nothing falls through).
-- **Debugging:** Categorize possible causes before investigating. Don't chase the first theory — map the space first.
-- **System design:** Ensure all components have clear boundaries and together cover all requirements.
-- **Code review:** Check across MECE quality dimensions: correctness, performance, security, maintainability, readability.
-- **Planning:** Break phases into non-overlapping, comprehensive stages.
-- **Comparison:** Define evaluation dimensions that are ME and CE before comparing options.
+## The Rule
 
-## When NOT to Apply
-
-- **Creative brainstorming:** MECE is convergent. Brainstorm first (diverge), MECE-organize after (converge).
-- **Simple factual lookups:** "What's the capital of France?" doesn't need structure.
-- **Casual conversation:** Don't MECE a chat.
-
-## Self-Check (Run This Every Time)
-
-After decomposing, verify:
-
-1. **ME check:** "Can any item fit in more than one category?" If yes — sharpen boundaries.
-2. **CE check:** "Is anything in the problem space NOT covered?" If yes — add a category or expand one.
-3. **Compression check:** "Can any categories merge without losing clarity?" If yes — simplify. Fewer categories = less overhead.
-
-## Example: Web Search for "How to improve API performance"
-
-Without MECE: One vague search, random results, gaps guaranteed.
-
-With MECE:
-```
-MECE search plan:
-1. "API backend optimization" — query tuning, caching, connection pooling, async
-2. "API network performance" — CDN, compression, HTTP/2, payload optimization
-3. "API client-side optimization" — request batching, prefetching, optimistic updates
-4. "API infrastructure scaling" — load balancing, auto-scaling, region placement
-ME: each search targets a distinct layer (no overlap)
-CE: covers full request path from client through network to server to infra
-```
-
-Then synthesize across all results.
-
-## Keep It Lightweight
-
-MECE is scaffolding, not the building. Show the decomposition briefly (3-5 lines), then proceed with the actual work. If the structure takes longer to write than the analysis, you're over-engineering it.
+MECE is a thinking tool, not a writing tool. It shapes your approach — it should not be visible in the output unless the output IS the analysis.

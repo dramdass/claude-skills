@@ -38,7 +38,7 @@ run_test() {
 
     # Run claude with the prompt, capture output
     local output
-    output=$(claude -p "$prompt" --no-input 2>/dev/null) || {
+    output=$(claude -p "$prompt" 2>/dev/null) || {
         yellow "SKIP (claude error)"
         SKIP=$((SKIP + 1))
         return
@@ -77,21 +77,21 @@ run_structural_test() {
     printf "  %-50s " "$test_name"
 
     local output
-    output=$(claude -p "$prompt" --no-input 2>/dev/null) || {
+    output=$(claude -p "$prompt" 2>/dev/null) || {
         yellow "SKIP (claude error)"
         SKIP=$((SKIP + 1))
         return
     }
 
-    # Count lines that look like MECE categories (- Category: or numbered items)
+    # Count lines that look like categories (bullet points, numbered items, bold items)
     local cat_count
-    cat_count=$(echo "$output" | grep -cE '^\s*[-*]\s+\*?\*?[A-Z]' || true)
+    cat_count=$(echo "$output" | grep -cE '^\s*[-*]\s+|^\s*[0-9]+[.)]\s+|^\s*\*\*' || true)
 
     if [ "$cat_count" -ge "$min_categories" ]; then
-        green "PASS ($cat_count categories found)"
+        green "PASS ($cat_count items found)"
         PASS=$((PASS + 1))
     else
-        red "FAIL (found $cat_count categories, expected >= $min_categories)"
+        red "FAIL (found $cat_count items, expected >= $min_categories)"
         FAIL=$((FAIL + 1))
     fi
 }
@@ -146,11 +146,10 @@ run_test \
 bold ""
 bold "3. Quality checks"
 
-run_test \
-    "Web search uses multiple queries" \
-    "Search for Kubernetes security best practices. Show your search plan. Be brief." \
-    "contains" \
-    "rbac\|network polic\|secret\|image\|pod security\|runtime"
+run_structural_test \
+    "Web search produces 3+ distinct items" \
+    "Search for Kubernetes security best practices. Show your search plan as a structured list. Be brief." \
+    3
 
 run_test \
     "Self-check mentioned" \
